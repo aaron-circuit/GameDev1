@@ -44,7 +44,7 @@ public class GameManager : MonoBehaviour
     //
     void Awake()
     {
-        if (Instance != null && Instance != this)
+        if (Instance != null)
         {
             Debug.Log("A second GameManager woke up. It is removing itself.");
             Destroy(gameObject);
