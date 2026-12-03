@@ -11,6 +11,9 @@ public class PlayerDisplay : MonoBehaviour
      [SerializeField] private float turnSpeed = 2f;
      [SerializeField] private float stopDampening = 0.99f;
 
+    [SerializeField] private ParticleSystem thrustParticles;
+
+
     private Player player;
     private Rigidbody2D rb2D;
 
@@ -31,6 +34,7 @@ public class PlayerDisplay : MonoBehaviour
     void Start()
     {
         rb2D = GetComponent<Rigidbody2D>();
+        SetThrustParticlesActive(false);
     }
 
 
@@ -59,6 +63,11 @@ public class PlayerDisplay : MonoBehaviour
         if(Keyboard.current.wKey.isPressed && rb2D != null && player != null)
         {
             rb2D.AddForce(transform.up * playerSpeed, ForceMode2D.Force);
+            SetThrustParticlesActive(true);
+        }
+        else
+        {
+            SetThrustParticlesActive(false);
         }
 
         if(Keyboard.current.dKey.isPressed && rb2D != null && player != null)
@@ -95,7 +104,20 @@ public class PlayerDisplay : MonoBehaviour
         }
     }
 
-
+    public void SetThrustParticlesActive(bool active)
+    {
+        if (thrustParticles != null)
+        {
+            if (active)
+            {
+                thrustParticles.Play();
+            }
+            else
+            {
+                thrustParticles.Stop();
+            }
+        }
+    }
     
 
 
