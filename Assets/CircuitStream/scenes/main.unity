@@ -378,6 +378,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 670988302936469242, guid: 587f552eab5b86f4cb2ad5d8ecf63b2c, type: 3}
+      propertyPath: accel
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 670988302936469242, guid: 587f552eab5b86f4cb2ad5d8ecf63b2c, type: 3}
+      propertyPath: turnSpeed
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 670988302936469242, guid: 587f552eab5b86f4cb2ad5d8ecf63b2c, type: 3}
+      propertyPath: playerSpeed
+      value: 1.4
+      objectReference: {fileID: 0}
     - target: {fileID: 1113480831175413218, guid: 587f552eab5b86f4cb2ad5d8ecf63b2c, type: 3}
       propertyPath: m_Name
       value: Player
