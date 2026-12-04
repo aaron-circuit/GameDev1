@@ -246,5 +246,18 @@ public class GameManager : MonoBehaviour
         // {
         //     Debug.LogWarning("careful: handled -- " + e.Message);
         // }
+        try
+        {
+            // Log the output
+            Debug.Log("careful: attempting to shoot");
+
+
+            PlayableObject nobody = null;
+            nobody.Shoot();
+        }
+        catch (NullReferenceException e)
+        {
+            Debug.LogWarning("careful: handled -- " + e.Message);
+        }
     }
 }
