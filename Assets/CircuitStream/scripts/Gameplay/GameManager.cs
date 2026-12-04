@@ -170,13 +170,16 @@ public class GameManager : MonoBehaviour
 
     private IEnumerator SpawnWave(int count)
     {
+
+        // Commented out temproarily because spawning enemies is not implemented yet
+
         for (int i = 0; i < count; i++)
         {
-            ShooterEnemy enemy = new ShooterEnemy();
-            enemies.Add(enemy);
-            everything.Add(enemy);
-            Debug.Log("Spawned enemy. Total: " + enemies.Count);
-            yield return new WaitForSeconds(0.5f);
+            // ShooterEnemy enemy = new ShooterEnemy();
+            // enemies.Add(enemy);
+            // everything.Add(enemy);
+            // Debug.Log("Spawned enemy. Total: " + enemies.Count);
+            // yield return new WaitForSeconds(0.5f);
         }
     }
 
