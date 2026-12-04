@@ -5,14 +5,16 @@ public class PlayerDisplay : MonoBehaviour
 {
 
     [SerializeField] private Transform weaponHolder;
-     [SerializeField] private float playerSpeed = 2f;
-     [SerializeField] private float accel = 0.0025f;
+    [SerializeField] private float playerSpeed = 2f;
+    [SerializeField] private float accel = 0.0025f;
 
-     [SerializeField] private float turnSpeed = 2f;
-     [SerializeField] private float stopDampening = 0.99f;
+    [SerializeField] private float turnSpeed = 2f;
+    [SerializeField] private float stopDampening = 0.99f;
 
     [SerializeField] private ParticleSystem thrustParticles;
 
+    [Header("Player Input")]
+    [SerializeField] private InputActionReference forwardAction, turnAction;
 
     private Player player;
     private Rigidbody2D rb2D;
@@ -70,15 +72,23 @@ public class PlayerDisplay : MonoBehaviour
             SetThrustParticlesActive(false);
         }
 
-        if(Keyboard.current.dKey.isPressed && rb2D != null && player != null)
+
+        if(turnAction != null && rb2D != null && player != null)
         {
-            rb2D.AddTorque(-turnSpeed);
+            rb2D.AddTorque(turnAction.action.ReadValue<float>());
         }
 
-        if(Keyboard.current.aKey.isPressed && rb2D != null && player != null)
-        {
-            rb2D.AddTorque(turnSpeed);
-        }
+
+
+        //if(Keyboard.current.dKey.isPressed && rb2D != null && player != null)
+        //{
+        //    rb2D.AddTorque(-turnSpeed);
+        //}
+
+        //if(Keyboard.current.aKey.isPressed && rb2D != null && player != null)
+        //{
+        //    rb2D.AddTorque(turnSpeed);
+        //}
 
 
     }
