@@ -74,6 +74,8 @@ public class GameManager : MonoBehaviour
                 OnPlayerChanged(player);
             }
 
+            Enemy.OnAnyEnemyDied += SpawnPickupOnEnemy;
+
             StartCoroutine(RunRound());
         }
     //
@@ -143,6 +145,25 @@ public class GameManager : MonoBehaviour
         }
 
 
+    }
+
+
+    private void SpawnPickupOnEnemy(Enemy e)
+    {
+        List<Pickups> weightedPickups = GetPickups();
+
+        Pickups pickup = weightedPickups[UnityEngine.Random.Range(0, weightedPickups.Count)];
+        Debug.Log("Spawned pickup: " + pickup.pickupName);
+
+        // TODO: NEED THE ENEMY'S POSITION HERE
+        GameObject newPickup = Instantiate(
+            pickupPrefab, new Vector3(UnityEngine.Random.Range(-5f, 5f), 1f, UnityEngine.Random.Range(-5f, 5f)),
+            Quaternion.identity);
+
+        if (newPickup.TryGetComponent<PickupDisplay>(out PickupDisplay display))
+        {
+            display.SetSprite(pickup.pickupIcon);
+        }
     }
 
     //
