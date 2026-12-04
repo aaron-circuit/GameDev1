@@ -236,6 +236,10 @@ public class GameManager : MonoBehaviour
     {
         try
         {
+            // Log the output
+            Debug.Log("careful: attempting to shoot");
+
+
             PlayableObject nobody = null;
             nobody.Shoot();
         }
